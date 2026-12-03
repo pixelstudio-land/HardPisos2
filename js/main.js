@@ -52,7 +52,15 @@ function inicializarDadosEstruturais() {
             pisosDaCategoria.forEach(piso => {
                 const tempOption = document.createElement('option');
                 tempOption.value = piso.preco;
-                tempOption.innerText = `${piso.nome} - R$ ${piso.preco.toFixed(2).replace('.', ',')}/m²`;
+                tempOption.dataset.categoria = cat;
+                tempOption.dataset.nome = piso.nome;
+                const precoFormatado = piso.preco.toFixed(2).replace('.', ',');
+                const prefixo = piso.aPartirDe ? 'a partir de ' : '';
+                const sufixo = piso.condicao ? ` (${piso.condicao})` : '';
+                if (piso.condicao) {
+                    tempOption.dataset.condicao = `${prefixo}R$ ${precoFormatado}/m² (${piso.condicao})`;
+                }
+                tempOption.innerText = `${piso.nome} - ${prefixo}R$ ${precoFormatado}/m²${sufixo}`;
                 optgroup.appendChild(tempOption);
             });
             
@@ -84,8 +92,12 @@ function calcular() {
     const metragem = parseFloat(metragemInput.replace(',', '.'));
     
     const modeloEl = document.getElementById('modelo');
+    const selectedOption = modeloEl.options[modeloEl.selectedIndex];
     const modeloPreco = parseFloat(modeloEl.value);
-    const modeloNome = modeloEl.options[modeloEl.selectedIndex].text;
+    const modeloNome = selectedOption.text;
+    const modeloCategoria = selectedOption.dataset.categoria || '';
+    const modeloTitulo = selectedOption.dataset.nome || modeloNome.split('-')[0].trim();
+    const modeloCondicao = selectedOption.dataset.condicao || '';
 
     const pisoAtual = document.getElementById('pisoAtual');
     const pisoAtualNome = pisoAtual.options[pisoAtual.selectedIndex].text;
@@ -104,14 +116,25 @@ function calcular() {
     
     // Seta visualmente no modal
     document.getElementById('valorFinal').innerText = valorFormatado;
+    const avisoCondicaoEl = document.getElementById('avisoCondicao');
+    if (avisoCondicaoEl) {
+        if (modeloCondicao) {
+            avisoCondicaoEl.innerText = `Base: ${modeloCondicao}`;
+            avisoCondicaoEl.style.display = 'block';
+        } else {
+            avisoCondicaoEl.innerText = '';
+            avisoCondicaoEl.style.display = 'none';
+        }
+    }
 
     // Gerar Link do WhatsApp
-    const nomeComercialPiso = modeloNome.split('-')[0].trim();
+    const nomeComercialPiso = modeloCategoria ? `${modeloCategoria} (${modeloTitulo})` : modeloTitulo;
+    const obsCondicaoZap = modeloCondicao ? ` — ${modeloCondicao}` : '';
     const textoZap = `Olá, ${CONFIG.empresa.nome1} ${CONFIG.empresa.nome2}! Fiz uma simulação no site:\n\n` +
         `📐 *Metragem:* ${metragem}m²\n` +
         `🪵 *Modelo:* ${nomeComercialPiso}\n` +
         `📏 *Rodapé e Acessórios:* Inclusos\n` +
-        `💰 *Valor Estimado:* ${valorFormatado}\n\n` +
+        `💰 *Valor Estimado:* ${valorFormatado}${obsCondicaoZap}\n\n` +
         `ℹ️ *Local:*\n` +
         `- Atual: ${pisoAtualNome}\n` +
         `- Nivelamento: ${nivelamentoNome}\n\n` +

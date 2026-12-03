@@ -246,6 +246,13 @@ header .flex {
     color: var(--secondary);
 }
 
+.price-note {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #555;
+    font-weight: 600;
+}
+
 .bonus-list {
     text-align: left;
     margin-bottom: 20px;

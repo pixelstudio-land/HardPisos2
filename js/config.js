@@ -13,11 +13,11 @@ const CONFIG = {
     // 2. OPÇÕES DE PISOS E PREÇOS (O Select será populado sozinho no HTML)
     pisos: [
         { categoria: "Piso Vinílico Colado", nome: "Material Completo", preco: 129.90 },
-        { categoria: "Piso Vinílico Colado", nome: "Material Completo + Instalação", preco: 169.90 },
+        { categoria: "Piso Vinílico Colado", nome: "Material Completo + Instalação", preco: 175.90, aPartirDe: true, condicao: "acima de 50m²" },
         { categoria: "Piso Laminado", nome: "Material Completo", preco: 99.00 },
-        { categoria: "Piso Laminado", nome: "Material Completo + Instalação", preco: 130.00 },
+        { categoria: "Piso Laminado", nome: "Material Completo + Instalação", preco: 149.90, aPartirDe: true, condicao: "acima de 50m²" },
         { categoria: "Piso Vinílico Clicado", nome: "Material Completo", preco: 198.00 },
-        { categoria: "Piso Vinílico Clicado", nome: "Material Completo + Instalação", preco: 229.90 }
+        { categoria: "Piso Vinílico Clicado", nome: "Material Completo + Instalação", preco: 195.90, aPartirDe: true, condicao: "acima de 50m²" }
     ],
 
     // 3. OPÇÕES DE PISO ATUAL (Select 1)
